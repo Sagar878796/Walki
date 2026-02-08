@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebipTv</title>
+
+<style>
+iframe{
+    position:fixed;
+    inset:0;
+    border:0;
+    width:100vw;
+    height:100vh;
+}
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body style="margin:0;overflow:hidden;background:#000">
+
+<iframe
+  id="appFrame"
+  src="app.html"
+  style="position:fixed;inset:0;border:0;width:100vw;height:100dvh;">
+</iframe>
+<iframe id="verifyFrame" src="verify.html"></iframe>
+
+<script>
+const appFrame=document.getElementById("appFrame");
+const verifyFrame=document.getElementById("verifyFrame");
+
+function checkVerified(){
+    if(localStorage.getItem("verifiedUser")){
+        verifyFrame.classList.add("hidden");
+        appFrame.classList.remove("hidden");
+        clearInterval(checker);
+    }
+}
+
+checkVerified(); // immediate
+const checker=setInterval(checkVerified,100);
+</script>
+
+</body>
+</html>
